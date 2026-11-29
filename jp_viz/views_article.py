@@ -21,7 +21,6 @@ from urllib.parse import urlparse
 from .contact_class import Contact
 from .article_class import ArticleService
 from .pattern_class import *
-from .navbar_class import Navbar
 
 signer = TimestampSigner()
 
@@ -96,7 +95,6 @@ def article(request, lg, slug=""):
                 },
                 "lg": lg,
                 "other_languages": other_languages,
-                "navbar": Navbar(lg).to_json(),
                 "active": None,
                 "hero": {
                     "nav": "",
@@ -154,7 +152,9 @@ def article(request, lg, slug=""):
         # Attacher les enfants à chaque commentaire pour le template
         for com in comments:
             com.enfants = tree_comments.get(com.id, [])
-            com.date_lg = ArticleService().get_date_lg(com.com_date, lg, "LONG")
+            com.date_lg = ArticleService().get_date_lg(
+                com.com_date, lg, "COMMENT", "LONG"
+            )
 
         # Racines : sans parent, ou dont le parent n'est pas dans le queryset
         # (filet de sécurité pour ne jamais perdre un commentaire)
@@ -176,7 +176,6 @@ def article(request, lg, slug=""):
             },
             "lg": lg,
             "other_languages": other_languages,
-            "navbar": Navbar(lg).to_json(),
             # "active": article["active"],
             "slug": slug,
             "hero": hero,
@@ -319,7 +318,9 @@ def get_article_by_slug(lg, slug=None):
         "markdown_text": data["markdown_text"],
         "families": get_families(lg),
         "date": data["art_date"],
-        "date_lg": ArticleService().get_date_lg(data["art_date"], lg, "LONG"),
+        "date_lg": ArticleService().get_date_lg(
+            data["art_date"], lg, "ARTICLE", "LONG"
+        ),
         "family": data["art_family"],
         "is_page": is_page,
         "cover": data["art_cover"],
@@ -655,7 +656,9 @@ def get_related_articles(article, lg, filter):
             "lg": lg,
             "slug": row.art_slug,
             "date": row.art_date,
-            "date_lg": ArticleService().get_date_lg(row.art_date, lg, "SHORT"),
+            "date_lg": ArticleService().get_date_lg(
+                row.art_date, lg, "ARTICLE", "SHORT"
+            ),
             "cover": row.art_cover.replace("1024", "230") if row.art_cover else None,
             "hero": {"title": row.hero_title, "subtitle": row.hero_subtitle},
         }
@@ -791,7 +794,6 @@ def search(request, lg):
             },
             "lg": lg,
             "other_languages": other_languages,
-            "navbar": Navbar(lg).to_json(),
             "slug": None,
             "hero": {
                 "nav": nav_lg,

@@ -7,11 +7,6 @@ from PIL import Image
 
 from .models import Article, ArticleLg
 
-#import markdown2
-
-#from .contact_class import *
-#from .pattern_class import *
-from .navbar_class import Navbar
 
 # ------------
 # Error 404
@@ -20,10 +15,11 @@ def custom_404(request, exception):
     """
     Vue personnalisée pour les erreurs 404
     """
-    return render(request, '404.html', status=404)
+    return render(request, "404.html", status=404)
+
 
 def test_404(request):
-    response = render(request, '404.html')
+    response = render(request, "404.html")
     response.status_code = 404
     return response
 
@@ -34,17 +30,17 @@ def test_404(request):
 def robots_txt(request):
     host = request.get_host()
 
-    if os.getenv('ENVIRONMENT') == 'PROD':
-        robots_content = f'''
+    if os.getenv("ENVIRONMENT") == "PROD":
+        robots_content = f"""
           User-agent: * 
           Allow: /
           Sitemap: https://{host}/sitemap.xml
-          '''
+          """
     else:
-        robots_content = '''
+        robots_content = """
           User-agent: * 
           Disallow: /
-          '''
+          """
     return HttpResponse(robots_content, content_type="text/plain")
 
 
@@ -54,18 +50,18 @@ def robots_txt(request):
 def about_us(request):
     return render(
         request,
-        'about_us.html',
+        "about_us.html",
         {
-            "environment": os.getenv('ENVIRONMENT'),
-            'lg':'en',
+            "environment": os.getenv("ENVIRONMENT"),
+            "lg": "en",
             "html": {
-                "title": 'Jennifer Perseverante - Qui suis-je ?',
-                "description": 'Maquillage à domicile par Jennifer Perseverante à Paris et Île-de-France (75, 77, 92, 94, 91). Mon studio maquillage est situé en Seine-et-Marne',
-            },            
-            'active': 'about-us',
-            'navbar': Navbar('en').to_json()
-        }
+                "title": "Jennifer Perseverante - Qui suis-je ?",
+                "description": "Maquillage à domicile par Jennifer Perseverante à Paris et Île-de-France (75, 77, 92, 94, 91). Mon studio maquillage est situé en Seine-et-Marne",
+            },
+            "active": "about-us",
+        },
     )
+
 
 # ------------
 # Page demo
@@ -73,18 +69,18 @@ def about_us(request):
 def demo(request):
     return render(
         request,
-        'demo.html',
+        "demo.html",
         {
-            "environment": os.getenv('ENVIRONMENT'),
-            "lg": 'en',
+            "environment": os.getenv("ENVIRONMENT"),
+            "lg": "en",
             "html": {
-                'title': 'Page demo',
-                'description': 'Page demo',
+                "title": "Page demo",
+                "description": "Page demo",
             },
-            "active": 'demo',
-            "navbar": Navbar('en').to_json()            
-        }
+            "active": "demo",
+        },
     )
+
 
 # ------------
 # Sitemap
@@ -93,7 +89,7 @@ def sitemap(request):
     scheme = request.scheme  # https://
     host = request.get_host()  # jp-dev.beautifuldata.fr
     host = f"{scheme}://{host}"
-    xml_data = ''
+    xml_data = ""
 
     # request on articles
     rows = Article.objects.raw("""
@@ -125,24 +121,24 @@ def sitemap(request):
         else:
             priority = 0.5
 
-        if row.language_code == 'fr':
-            xml_data +=     '<url>\n'
-            xml_data +=         f'<loc>{host}/fr/{row.art_slug}</loc>\n'
-            xml_data +=         f'<lastmod>{row.art_date}</lastmod>\n'
-            xml_data +=         f'<changefreq>weekly</changefreq>\n'
-            xml_data +=         f'<priority>{priority}</priority>\n'
-            xml_data +=         f'<xhtml:link rel="alternate" hreflang="fr" href="{host}/fr/{row.art_slug}" />\n'
-        elif row.language_code == 'en':
-            xml_data +=         f'<xhtml:link rel="alternate" hreflang="en" href="{host}/en/{row.art_slug}" />\n'
-        elif row.language_code == 'es':
-            xml_data +=         f'<xhtml:link rel="alternate" hreflang="es" href="{host}/es/{row.art_slug}" />\n'
-            xml_data +=     '</url>\n'
+        if row.language_code == "fr":
+            xml_data += "<url>\n"
+            xml_data += f"<loc>{host}/fr/{row.art_slug}</loc>\n"
+            xml_data += f"<lastmod>{row.art_date}</lastmod>\n"
+            xml_data += f"<changefreq>weekly</changefreq>\n"
+            xml_data += f"<priority>{priority}</priority>\n"
+            xml_data += f'<xhtml:link rel="alternate" hreflang="fr" href="{host}/fr/{row.art_slug}" />\n'
+        elif row.language_code == "en":
+            xml_data += f'<xhtml:link rel="alternate" hreflang="en" href="{host}/en/{row.art_slug}" />\n'
+        elif row.language_code == "es":
+            xml_data += f'<xhtml:link rel="alternate" hreflang="es" href="{host}/es/{row.art_slug}" />\n'
+            xml_data += "</url>\n"
         else:
-            print('ERREUR !!!!!')
+            print("ERREUR !!!!!")
 
-    xml_data += '</urlset>\n'
+    xml_data += "</urlset>\n"
 
     # Retourner la réponse HTTP avec le type MIME correct
     response = HttpResponse(xml_data, content_type="application/xml")
-    response['Content-Disposition'] = 'inline; filename="sitemap.xml"'
+    response["Content-Disposition"] = 'inline; filename="sitemap.xml"'
     return response
