@@ -72,6 +72,30 @@ def find_wrong_articles_length(cursor, column, min_length, max_length):
     return rows
 
 
+def find_wrong_articles_phone(cursor, column, pattern):
+    """
+    List of items in the database with an explicit phone number.
+    (+33) 6 60 64 86 26
+    Should be %%PHONE%%
+    """
+    sql = f"""
+        SELECT 
+            article.id, article_lg.language_code, article_lg.art_slug, 
+            article_lg.art_title, article_lg.art_description
+        FROM article
+        LEFT OUTER JOIN article_lg
+          ON article.id = article_lg.id
+        WHERE 
+            (
+                article_lg.{column} LIKE '%{pattern}%'
+            )
+        ORDER BY article.art_date DESC
+    """
+    cursor.execute(sql)
+    rows = cursor.fetchall()
+    return rows
+
+
 def main():
     load_dotenv()  # load variables from .env
 
@@ -100,7 +124,7 @@ def main():
             articles = find_wrong_articles_string(cursor, "art_text", new_image)
             for j, article in enumerate(articles):
                 print(
-                    f"\t{j + 1}. #{article['id']} {article['language_code']} {article['art_slug']}"
+                    f"\t{j + 1}. [PERSEVERANTE Image] #{article['id']} {article['language_code']} {article['art_slug']}"
                 )
 
     # 2. Liste des articles contenant le terme 'Perseverante' dans leur titre
@@ -110,7 +134,7 @@ def main():
     if with_details:
         for i, article in enumerate(articles):
             print(
-                f"\t{j + 1}. #{article['id']} {article['language_code']} {article['art_slug']}"
+                f"\t{j + 1}. [PERSEVERANTE TITLE]#{article['id']} {article['language_code']} {article['art_slug']}"
             )
             print(f"\t{article['art_slug']}")
 
@@ -122,7 +146,9 @@ def main():
 
     if with_details:
         for i, article in enumerate(articles):
-            print(f"{i + 1}. #{article['id']} {article['art_description']}")
+            print(
+                f"{i + 1}. [PERSEVERANTE DESC] #{article['id']} {article['art_description']}"
+            )
             print(f"\t{article['art_slug']}")
 
     # 4. Liste des articles contenant le terme 'Perseverante' dans leur contenu
@@ -132,7 +158,7 @@ def main():
     if with_details:
         for i, article in enumerate(articles):
             print(
-                f"\t{i + 1}. #{article['id']} {article['language_code']} {article['art_slug']}"
+                f"\t{i + 1}. [PERSEVERANTE TEXT] #{article['id']} {article['language_code']} {article['art_slug']}"
             )
 
     # 5. Liste des articles ayant une longueur de titre incorrecte
@@ -142,19 +168,42 @@ def main():
     if with_details:
         for i, article in enumerate(articles):
             print(
-                f"\t{i + 1}. #{article['id']} {article['language_code']} {article['art_title']} {article['length']} characters [30..60]"
+                f"\t{i + 1}. [TITLE LENGTH] #{article['id']} {article['language_code']} {article['art_title']} {article['length']} characters [30..60]"
             )
 
-    # 6. Liste des articles ayant une longueur de descriptif incorrecte
-    articles = find_wrong_articles_length(cursor, "art_description", 150, 160)
-    print(
-        f"[test 6] {len(articles)} articles ayant une longueur de description incorrecte"
-    )
-
+    # 6. Liste des articles contenant le numéro de téléphone
+    articles = find_wrong_articles_phone(cursor, "art_text", "+33")
+    print(f"[test 6a] {len(articles)} articles ayant un téléphone en clair")
     if with_details:
         for i, article in enumerate(articles):
             print(
-                f"\t{i + 1}. #{article['id']} {article['language_code']} {article['art_description']} {article['length']} characters [150..160]"
+                f"\t{i + 1}. [PHONE] #{article['id']} {article['language_code']} {article['art_title']}"
+            )
+    articles = find_wrong_articles_phone(cursor, "art_text", "86.26")
+    print(f"[test 6b] {len(articles)} articles ayant un téléphone en clair")
+    if with_details:
+        for i, article in enumerate(articles):
+            print(
+                f"\t{i + 1}. [PHONE] #{article['id']} {article['language_code']} {article['art_title']}"
+            )
+    articles = find_wrong_articles_phone(cursor, "art_text", "86 26")
+    print(f"[test 6c] {len(articles)} articles ayant un téléphone en clair")
+    if with_details:
+        for i, article in enumerate(articles):
+            print(
+                f"\t{i + 1}. [PHONE] #{article['id']} {article['language_code']} {article['art_title']}"
+            )
+
+    # 7. Liste des articles ayant une longueur de descriptif incorrecte
+    articles = find_wrong_articles_length(cursor, "art_description", 150, 160)
+    print(
+        f"[test 7] {len(articles)} articles ayant une longueur de description incorrecte"
+    )
+    with_details = False
+    if with_details:
+        for i, article in enumerate(articles):
+            print(
+                f"\t{i + 1}. [DESC LENGTH] #{article['id']} {article['language_code']} {article['art_description']} {article['length']} characters [150..160]"
             )
 
 

@@ -358,7 +358,7 @@ def parse_sections(s, language_code):
         else:
             markdown = s[p2 + 2 : next_p].strip()
 
-        section["markdown"] = Pattern(markdown, language_code).preProcess()
+        section["markdown"] = Pattern(markdown, language_code).pre_process()
         sections.append(section)
 
         p = next_p
@@ -411,11 +411,11 @@ def parse_texts(text, language_code):
 
     while p != -1:
         ss = text[0:p].strip()
-        ss = Pattern(ss, language_code).preProcess()
+        ss = Pattern(ss, language_code).pre_process()
         html = markdown2.markdown(ss.strip())
         html = Pattern(
             html, language_code
-        ).postProcess()  # replace keywords and pattern
+        ).post_process()  # replace keywords and pattern
         title, subtitle, html = extract_title_subtitle(html)
 
         htmls.append(html)
@@ -428,7 +428,7 @@ def parse_texts(text, language_code):
     html = markdown2.markdown(text.strip())
     html = Pattern(
         html, language_code
-    ).postProcess()  # finally replace keywords and pattern
+    ).post_process()  # finally replace keywords and pattern
     title, subtitle, html = extract_title_subtitle(html)
 
     htmls.append(html)
@@ -461,7 +461,7 @@ def parse_text_image(text, lg):
     text = text[:p] + text[p3 + 1 :]
 
     html = markdown2.markdown(text.strip())
-    html = Pattern(html, lg).postProcess()
+    html = Pattern(html, lg).post_process()
     title, subtitle, html = extract_title_subtitle(html)
 
     return (
