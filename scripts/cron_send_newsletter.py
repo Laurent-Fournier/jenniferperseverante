@@ -19,6 +19,7 @@ import smtplib
 import mysql.connector
 
 from email.message import EmailMessage
+from email.utils import formataddr
 from dotenv import load_dotenv
 
 import django
@@ -101,6 +102,7 @@ def get_article(cursor, article_id=None):
                 SELECT MAX(id)
                 FROM article
                 WHERE art_cover IS NOT NULL
+                AND is_displayed=1
             )
         """
         cursor.execute(sql)
@@ -367,7 +369,7 @@ def create_email(
     message = EmailMessage()
 
     message["Subject"] = subject
-    message["From"] = EMAIL_FROM
+    message["From"] = formataddr(("Transbeauté", EMAIL_FROM))
     message["To"] = subscriber["sub_email"]
 
     message.set_content(text_content)
