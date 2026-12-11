@@ -24,7 +24,8 @@
                             <li class="rd-nav-item{% if active == 'home' %} active{% endif %}"><a class="rd-nav-link"
                                     href="/{{lg}}/">{{labels.NAVBAR_NAV_HOME}}</a></li>
 
-                            <li class="rd-nav-item"><a class="rd-nav-link" href="#">{{labels.NAVBAR_NAV_SERVICES}}</a>
+                            <li class="rd-nav-item"><a class="rd-nav-link"
+                                    href="{{labels.BTN_ALL_SERVICES_SLUG}}">{{labels.NAVBAR_NAV_SERVICES}}</a>
                                 <ul class="rd-menu rd-navbar-dropdown">
                                     <li>{{labels.NAVBAR_NAV_SERVICES_DISCOVER}}</li>
                                     <li class="rd-dropdown-item{% if active == 'feminization' %} active{% endif %}"><a
@@ -37,7 +38,7 @@
                                     </li>
                                     <li class="rd-dropdown-item{% if active == 'private_lessons' %} active{% endif %}">
                                         <a class="rd-dropdown-link"
-                                            href="/{{lg}}/{{labels.NAVBAR_NAV_SERVICES_INDIVIDUAL_LESSONS_SLUG}}">{{labels.NAVBAR_NAV_SERVICES_INDIVIDUAL_LESSONS}}</a>
+                                            href="/{{lg}}/{{labels.NAVBAR_NAV_SERVICES_INDIVIDUAL_SLUG}}">{{labels.NAVBAR_NAV_SERVICES_INDIVIDUAL}}</a>
                                     </li>
                                     <li class="rd-dropdown-item{% if active == 'visio' %} active{% endif %}">
                                         <a class="rd-dropdown-link"
