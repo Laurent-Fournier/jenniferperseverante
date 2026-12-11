@@ -15,6 +15,15 @@
 {% if response %}
 {% include "row_alert.html" with response=response %}
 {% endif %}
+{% if project == 'TB' %}
+{% if article.id == 26 %}
+{% include "row_services_header.html" with name="RELOOKING" %}
+{% elif article.id == 5 %}
+{% include "row_services_header.html" with name="GROUP" %}
+{% elif article.id == 22 %}
+{% include "row_services_header.html" with name="INDIVIDUAL" %}
+{% endif %}
+{% endif %}
 {% if project == 'TB' and article.id == 8 %}
 {% include "row_families.html" with families=families %}
 {% endif %}
@@ -87,6 +96,7 @@
                 <h3>Environment:</h3> {{environment}}<br>
                 <h3>Project:</h3> {{project}}<br>
                 <h3>Site Url</h3> {{base_url}}<br>
+                <h3>Id:</h3> {{article.id}}<br>
                 <h3>Language:</h3> {{lg}}<br>
                 <h3>Active (Navbar):</h3> {{active}}<br>
                 <h3>Map:</h3> {{map}}<br>

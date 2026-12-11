@@ -1,0 +1,229 @@
+<style>
+  .prestations {
+    border-top: 1px solid #ccc;
+    border-left: 1px solid #ccc;
+  }
+
+  .prestation-item {
+    min-height: 135px;
+    height: 100%;
+    padding: 0 8px 15px;
+    text-align: center;
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    background-color: #f7f4f5;
+    box-sizing: border-box;
+  }
+
+  /* Espacement de 6 pixels entre les blocs */
+  .row.flex-nowrap>div {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
+
+  .prestation-icon {
+    width: 54px;
+    height: 54px;
+    margin: -1px auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #faf8f9;
+    color: #795b68;
+    font-size: 30px;
+  }
+
+  .prestation-icon img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .prestation-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 3px;
+  }
+
+  .prestation-description {
+    font-size: 20px;
+    color: #444;
+    margin-bottom: 0;
+  }
+
+  /* Adaptation mobile */
+  @media (max-width: 575.98px) {
+    .prestation-item {
+      min-height: 130px;
+      padding: 0 3px 10px;
+    }
+
+    .prestation-title,
+    .prestation-description {
+      font-size: 12px;
+      overflow-wrap: break-word;
+    }
+
+    .prestation-icon {
+      width: 40px;
+      height: 40px;
+    }
+  }
+</style>
+{% if name == "RELOOKING" %}
+<section class="section section-lg {% if section.style == 'odd'%}section-dark{% else %}section-light{% endif %}">
+  <div class="container">
+    <div class="row flex-nowrap">
+
+      <!-- Bloc 1 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_RELOOKING_1_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_RELOOKING_1_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_RELOOKING_1_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_RELOOKING_2_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_RELOOKING_2_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_RELOOKING_2_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_RELOOKING_3_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_RELOOKING_3_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_RELOOKING_3_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 4 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_RELOOKING_4_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_RELOOKING_4_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_RELOOKING_4_TEXT}}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% elif name == "GROUP" %}
+<section class="section section-lg {% if section.style == 'odd'%}section-dark{% else %}section-light{% endif %}">
+  <div class="container">
+    <div class="row flex-nowrap">
+
+      <!-- Bloc 1 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_GROUP_1_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_GROUP_1_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_GROUP_1_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_GROUP_2_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_GROUP_2_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_GROUP_2_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_GROUP_3_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_GROUP_3_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_GROUP_3_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 4 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_GROUP_4_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_GROUP_4_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_GROUP_4_TEXT}}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% elif name == "INDIVIDUAL" %}
+<section class="section section-lg {% if section.style == 'odd'%}section-dark{% else %}section-light{% endif %}">
+  <div class="container">
+    <div class="row flex-nowrap">
+
+      <!-- Bloc 1 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_INDIVIDUAL_1_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_INDIVIDUAL_1_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_INDIVIDUAL_1_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_INDIVIDUAL_2_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_INDIVIDUAL_2_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_INDIVIDUAL_2_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_INDIVIDUAL_3_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_INDIVIDUAL_3_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_INDIVIDUAL_3_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 4 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_INDIVIDUAL_4_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_INDIVIDUAL_4_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_INDIVIDUAL_4_TEXT}}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% endif %}
