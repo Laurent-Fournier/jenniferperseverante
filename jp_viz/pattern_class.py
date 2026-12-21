@@ -56,6 +56,7 @@ class Pattern:
         """Replace static patterns and embed videos."""
         self.text = self._replace_static_patterns(self.text)
         self.text = self._replace_videos(self.text)
+        self.text = self.replace_contact_link(self.text)
         return self.text
 
     # -----------------------------------
@@ -203,3 +204,16 @@ class Pattern:
     </iframe>
 </div>
 """.strip()
+
+    # -----------------------------------
+    # Click to Action
+    # -----------------------------------
+    def replace_contact_link(self, text: str) -> str:
+        """Replace all Contact links."""
+        urls = {"en": "contact-us", "fr": "contactez-nous", "es": "contactenos"}
+        url = urls[self.language_code]
+        pattern = rf'<a href="{re.escape(url)}">(.*?)</a>'
+
+        replacement = f'<a class="cta" href="{url}">\\1</a>'
+
+        return re.sub(pattern, replacement, text, flags=re.DOTALL)

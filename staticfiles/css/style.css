@@ -69,7 +69,7 @@
 	--navbar-cta-text-color: #fffcf9;
 	--navbar-dropdown-width: 310px;
 	--hero-background-color: #fff;
-	--hero-background-gradient: linear-gradient(193.03deg, #eaeaea -28.3%, rgba(234, 234, 234, 0.26) 112.54%);
+	--hero-background-gradient: rgba(255, 255, 255, 0.6);
 	--hero-bunner-font-family: "Raleway", sans-serif;
 	--hero-bunner-color: #c48c4c;
 	--hero-bunner-font-weight: 600;
@@ -97,6 +97,14 @@
 	--title-image-url: url("../images/title-image-tb.png");
 	--footer-background-color: #1B1917;
 	--hover-color: #C48C4C;
+}
+
+.cta {
+	color: var(--navbar-cta-text-color);
+	background-color: var(--navbar-cta-background-color);
+	border: 0;
+	border-radius: 5px;
+	padding: 4px 8px 4px 8px;
 }
 
 .rd-nav-item {
