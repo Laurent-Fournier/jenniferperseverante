@@ -7,11 +7,9 @@
   .prestation-item {
     min-height: 135px;
     height: 100%;
-    padding: 0 8px 15px;
+    padding: 24px 8px 24px 8px;
     text-align: center;
-    border-right: 1px solid #ccc;
-    border-bottom: 1px solid #ccc;
-    background-color: #f7f4f5;
+    background-color: #faf8f9;
     box-sizing: border-box;
   }
 
@@ -41,13 +39,15 @@
   .prestation-title {
     font-size: 20px;
     font-weight: bold;
-    color: #333;
-    margin-bottom: 3px;
+    font-family: "Raleway", sans-serif;
+    color: #46403B;
+    margin-bottom: 0;
   }
 
   .prestation-description {
-    font-size: 20px;
-    color: #444;
+    font-size: 16px;
+    font-family: "Raleway", sans-serif;
+    color: #46403B;
     margin-bottom: 0;
   }
 
@@ -220,6 +220,110 @@
           </div>
           <div class="prestation-title">{{labels.SERVICES_HEADER_INDIVIDUAL_4_TITLE}}</div>
           <p class="prestation-description">{{labels.SERVICES_HEADER_INDIVIDUAL_4_TEXT}}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% elif name == "STORAGE" %}
+<section class="section section-lg {% if section.style == 'odd'%}section-dark{% else %}section-light{% endif %}">
+  <div class="container">
+    <div class="row flex-nowrap">
+
+      <!-- Bloc 1 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_STORAGE_1_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_STORAGE_1_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_STORAGE_1_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_STORAGE_2_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_STORAGE_2_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_STORAGE_2_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_STORAGE_3_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_STORAGE_3_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_STORAGE_3_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 4 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_STORAGE_4_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_STORAGE_4_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_STORAGE_4_TEXT}}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% elif name == "PERSONALIZED" %}
+<section class="section section-lg {% if section.style == 'odd'%}section-dark{% else %}section-light{% endif %}">
+  <div class="container">
+    <div class="row flex-nowrap">
+
+      <!-- Bloc 1 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_PERSONALIZED_1_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_PERSONALIZED_1_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_PERSONALIZED_1_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 2 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_PERSONALIZED_2_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_PERSONALIZED_2_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_PERSONALIZED_2_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 3 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_PERSONALIZED_3_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_PERSONALIZED_3_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_PERSONALIZED_3_TEXT}}</p>
+        </div>
+      </div>
+
+      <!-- Bloc 4 -->
+      <div class="col-3">
+        <div class="prestation-item">
+          <div class="prestation-icon">
+            <img src="/static/images/{{labels.SERVICES_HEADER_PERSONALIZED_4_ICON}}" alt="" width="54" height="54" />
+          </div>
+          <div class="prestation-title">{{labels.SERVICES_HEADER_PERSONALIZED_4_TITLE}}</div>
+          <p class="prestation-description">{{labels.SERVICES_HEADER_PERSONALIZED_4_TEXT}}</p>
         </div>
       </div>
 

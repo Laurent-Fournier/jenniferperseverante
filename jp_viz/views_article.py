@@ -4,13 +4,13 @@ from django.shortcuts import render
 from django.db import connection
 from django.http import HttpResponse, Http404
 from django.utils import timezone
-from django.db.models import Q
+from django.db.models import F, Q
 from django_ratelimit.decorators import ratelimit
 from django.core.signing import TimestampSigner, BadSignature, SignatureExpired
 from django.shortcuts import redirect
 from django.urls import reverse
 
-from .models import Article, UxSearch, ArticleTracking, Comment
+from .models import Article, UxSearch, ArticleTracking, Comment, Family
 
 from datetime import datetime
 import markdown2
@@ -43,8 +43,25 @@ def article(request, lg, slug=""):
         lg = "fr"
     request.lg = lg  # pour contaxt_processors
 
+    families = get_families(lg)
+
     # Filter on Family
     filter = request.GET.get("filter")
+
+    art_title = article["title"] + os.getenv("HTML_TITLE_SUFFIX")
+    art_description = article["description"]
+
+    # pour éviter les duplicate descriptions / titles
+    if filter:
+        # find family label
+        label = None
+        for f in families:
+            if f["code"] == filter.upper():
+                label = f["name"]
+                break
+
+        art_description = f"{label} - {art_description}"
+        art_title = f"{label} - {art_title}"
 
     related_title_code, related_articles = get_related_articles(article, lg, filter)
     previous_article, next_article = get_adjacent_articles(article, lg, filter)
@@ -171,8 +188,8 @@ def article(request, lg, slug=""):
             "project": os.getenv("PROJECT"),  # JP, TB
             "base_url": base_url,
             "html": {
-                "title": article["title"] + os.getenv("HTML_TITLE_SUFFIX"),
-                "description": article["description"],
+                "title": art_title,
+                "description": art_description,
             },
             "lg": lg,
             "other_languages": other_languages,
@@ -669,30 +686,11 @@ def get_related_articles(article, lg, filter):
 
 
 def get_families(lg):
-    # Read Data
-    rows = Article.objects.raw(
-        f"""
-        SELECT 
-            family.id,
-            family.fam_code,
-            family.fam_name
-        FROM family
-        WHERE fam_lg='{lg}'
-        ORDER BY fam_name ASC
-        """
+    return list(
+        Family.objects.filter(fam_lg=lg)
+        .order_by("fam_name")
+        .values(code=F("fam_code"), name=F("fam_name"))
     )
-    families = []
-
-    # Add all families
-    for row in rows:
-        family = {
-            "code": row.fam_code,
-            "name": row.fam_name,
-        }
-
-        families.append(family)
-
-    return families
 
 
 # ------------------

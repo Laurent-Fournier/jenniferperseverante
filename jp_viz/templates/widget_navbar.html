@@ -79,13 +79,21 @@
                             <li class="rd-nav-item{% if active == 'testimony' %} active{% endif %}"><a
                                     class="rd-nav-link"
                                     href="/{{lg}}/{{labels.NAVBAR_NAV_TESTIMONIALS_SLUG}}">{{labels.NAVBAR_NAV_TESTIMONIALS}}</a>
+                            </li>
+
+                            <li class="rd-nav-item{% if active == 'gallery' %} active{% endif %}"><a class="rd-nav-link"
+                                    href="/{{lg}}/{{labels.NAVBAR_NAV_GALLERY_SLUG}}">{{labels.NAVBAR_NAV_GALLERY}}</a>
+                            </li>
 
                             <li class="rd-nav-item{% if active == 'about' %} active{% endif %}"><a class="rd-nav-link"
                                     href="/{{lg}}/{{labels.NAVBAR_NAV_ABOUT_SLUG}}">{{labels.NAVBAR_NAV_ABOUT}}</a>
+                            </li>
+
                             <li class="rd-nav-item{% if active == 'contact' %} active{% endif %}"><a
                                     class="rd-nav-link btn btn-primary"
                                     href="/{{lg}}/{{labels.NAVBAR_NAV_CONTACT_SLUG}}">{{labels.NAVBAR_NAV_CONTACT}}</a>
-                                {% if slugs_lg %}
+                            </li>
+                            {% if slugs_lg %}
                             <li class="rd-nav-item">
                                 <a class="rd-nav-link" href="#" aria-label="Choisir la langue" aria-haspopup="true">
                                     {{ lg | upper }}</a>
