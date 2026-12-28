@@ -48,6 +48,9 @@ def article(request, lg, slug=""):
     # Filter on Family
     filter = request.GET.get("filter")
 
+    # Filter on year
+    year = request.GET.get("year")
+
     art_title = article["title"] + os.getenv("HTML_TITLE_SUFFIX")
     art_description = article["description"]
 
@@ -63,7 +66,9 @@ def article(request, lg, slug=""):
         art_description = f"{label} - {art_description}"
         art_title = f"{label} - {art_title}"
 
-    related_title_code, related_articles = get_related_articles(article, lg, filter)
+    related_title_code, related_articles = get_related_articles(
+        article, lg, filter, year
+    )
     previous_article, next_article = get_adjacent_articles(article, lg, filter)
 
     # Article tracking.
@@ -610,7 +615,7 @@ def get_adjacent_articles(article, lg, filter=None):
     return previous_article, next_article
 
 
-def get_related_articles(article, lg, filter):
+def get_related_articles(article, lg, filter, year):
     article_id = article["id"]
     families = article["family"]
 
@@ -620,7 +625,12 @@ def get_related_articles(article, lg, filter):
     if os.getenv("ENVIRONMENT") != "DEV":
         sql += " AND is_displayed=1"
 
-    if filter is not None:
+    if year is not None:
+        # a year is defined = > use it
+        sql += f" AND LEFT(art_date, 4) = '{year}'"
+        nb = 100
+        related_title_code = "LATEST_ARTICLES"
+    elif filter is not None:
         # a filter is defined = > use it
         sql += f" AND art_family = '{filter.upper()}'"
         nb = 24

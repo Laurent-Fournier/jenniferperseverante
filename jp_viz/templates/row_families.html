@@ -209,12 +209,12 @@
 
         <div class="blog-filter-wrapper">
 
-          <h3>Nos articles par catégorie</h3><br>
+          <h3>{{labels.ARTICLE_FILTERED_BY_FAMILY}}</h3><br>
 
-          <nav class="blog-filters" aria-label="Filtrer les articles">
+          <nav class="blog-filters" aria-label="Filtrer les articles par catégorie">
 
             <a href="/{{ lg }}/{{ article.slug }}" class="blog-filter {% if not request.GET.filter %}active{% endif %}">
-              Tous
+              {{labels.ALL}}
             </a>
 
             {% for family in families %}
@@ -223,6 +223,29 @@
               {{ family.name }}
             </a>
             {% endfor %}
+
+          </nav>
+
+        </div>
+        <br>
+        <div class="blog-filter-wrapper">
+          <h3>{{labels.ARTICLE_FILTERED_BY_YEAR}}</h3><br>
+
+          <nav class="blog-filters" aria-label="Filtrer les articles par année">
+
+            <a href="/{{ lg }}/{{ article.slug }}" class="blog-filter {% if not request.GET.year %}active{% endif %}">
+              {{labels.ALL}}
+            </a>
+
+            <a href="?year=2019" class="blog-filter {% if request.GET.year == '2019' %}active{% endif %}">2019</a>
+            <a href="?year=2020" class="blog-filter {% if request.GET.year == '2020' %}active{% endif %}">2020</a>
+            <a href="?year=2021" class="blog-filter {% if request.GET.year == '2021' %}active{% endif %}">2021</a>
+            <a href="?year=2022" class="blog-filter {% if request.GET.year == '2022' %}active{% endif %}">2022</a>
+            <a href="?year=2023" class="blog-filter {% if request.GET.year == '2023' %}active{% endif %}">2023</a>
+            <a href="?year=2024" class="blog-filter {% if request.GET.year == '2024' %}active{% endif %}">2024</a>
+            <a href="?year=2025" class="blog-filter {% if request.GET.year == '2025' %}active{% endif %}">2025</a>
+            <a href="?year=2026" class="blog-filter {% if request.GET.year == '2026' %}active{% endif %}">2026</a>
+            <a href="?year=2027" class="blog-filter {% if request.GET.year == '2027' %}active{% endif %}">2027</a>
 
           </nav>
 
